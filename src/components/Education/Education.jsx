@@ -14,7 +14,7 @@ const Education = () => {
           title="PhD in Computer Science"
           location="The University of Sydney, Sydney, Australia"
           time="2017 - 2021"
-          description="Focused on Artificial Intelligence, Machine Learning, and Human-Computer Interaction. Graduated with distinction."
+          description="Focused on Artificial Intelligence, Machine Learning, and Self-Supervised Learning."
           link="https://ses.library.usyd.edu.au/handle/2123/24091"
           linkLabel="Thesis"
         />
@@ -30,7 +30,7 @@ const Education = () => {
           title="Bachelor of Science in Computer Science"
           location="University of Hail, Hail, Saudi Arabia"
           time="2005 - 2010"
-          description="Completed with Honors. Projects included a collaborative health tracker app and a full-stack news aggregation platform."
+          description="Completed with Honors."
         />
       </ol>
     </div>
