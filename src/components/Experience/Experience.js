@@ -1,29 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import ExperienceCard from './ExperienceCard';
+import useTimelineReveal from './useTimelineReveal';
 import './Experience.css';
 
 export default function Experience() {
-  const timelineRef = useRef(null);
-
-  useEffect(() => {
-    const timeline = timelineRef.current;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!timeline || reduceMotion || !('IntersectionObserver' in window)) return undefined;
-
-    timeline.classList.add('experience-motion-ready');
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    timeline.querySelectorAll('.experience-entry').forEach((entry) => observer.observe(entry));
-    return () => observer.disconnect();
-  }, []);
+  const timelineRef = useTimelineReveal();
 
   return (
     <div className="experience-section">
@@ -58,7 +39,7 @@ export default function Experience() {
             {
               title: 'Curriculum Development Collaborator',
               location: 'Sydney Polytechnic Institute, Remote',
-              time: 'Sep 2023 - Mar 2024',
+              time: 'Mar 2024 - Nov 2024',
               description: 'I was responsible for developing course outlines and planner documents for a new computer science undergraduate program offered by SPI, ensuring alignment with the Australian Qualifications Framework (AQF).',
             },
           ]}

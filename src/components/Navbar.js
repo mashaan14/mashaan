@@ -1,18 +1,22 @@
-import React, { useEffect, useState } from "react";
-import BootstrapNavbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import { NavLink } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 
-const Icon = ({ name }) => (
-  <span aria-hidden="true" className="material-symbols-outlined">
-    {name}
-  </span>
-);
+const PAGES = [
+  { to: "/", label: "Home", end: true },
+  { to: "/Experience", label: "Experience" },
+  { to: "/Education", label: "Education" },
+  { to: "/Research", label: "Research" },
+  { to: "/Projects", label: "Projects" },
+];
+
+const BLOG_URL = "https://mashaan14.github.io/YouTube-channel";
 
 function Navbar() {
-  const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY >= 20);
@@ -21,66 +25,83 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const closeMenu = () => setExpanded(false);
+  // Close the mobile menu after navigating.
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  // While the mobile menu is open: Escape closes it, a click outside closes it.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointer = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
 
   return (
-    <BootstrapNavbar
-      expanded={expanded}
-      fixed="top"
-      expand="md"
-      className={`site-navbar${scrolled ? " site-navbar-scrolled" : ""}`}
+    <header
+      ref={headerRef}
+      className={`site-navbar${scrolled ? " site-navbar-scrolled" : ""}${open ? " is-open" : ""}`}
     >
-      <Container>
-        <BootstrapNavbar.Toggle
-          aria-controls="responsive-navbar-nav"
-          aria-label={expanded ? "Close navigation" : "Open navigation"}
-          onClick={() => setExpanded((current) => !current)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </BootstrapNavbar.Toggle>
-        <BootstrapNavbar.Collapse id="responsive-navbar-nav">
-          <Nav as="nav" aria-label="Main navigation">
-            <Nav.Item>
-              <Nav.Link as={NavLink} to="/" end onClick={closeMenu}>
-                <Icon name="home" /> Home
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link as={NavLink} to="/Experience" onClick={closeMenu}>
-                <Icon name="work" /> Experience
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link as={NavLink} to="/Education" onClick={closeMenu}>
-                <Icon name="school" /> Education
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link as={NavLink} to="/Research" onClick={closeMenu}>
-                <Icon name="menu_book" /> Research
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link as={NavLink} to="/Projects" onClick={closeMenu}>
-                <Icon name="code_blocks" /> Projects
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link
-                href="https://mashaan14.github.io/YouTube-channel"
+      <div className="site-navbar-inner">
+        <NavLink to="/" end className="site-navbar-brand" onClick={close}>
+          Mashaan Alshammari
+        </NavLink>
+
+        <nav id="site-navigation" className="site-navbar-menu" aria-label="Main navigation">
+          <ul className="site-navbar-pill">
+            {PAGES.map(({ to, label, end }) => (
+              <li key={to}>
+                <NavLink to={to} end={end} className="site-navbar-link" onClick={close}>
+                  {label}
+                </NavLink>
+              </li>
+            ))}
+            <li>
+              <a
+                href={BLOG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={closeMenu}
+                className="site-navbar-link"
+                onClick={close}
               >
-                <Icon name="edit_square" /> Blog
-              </Nav.Link>
-            </Nav.Item>
-          </Nav>
-        </BootstrapNavbar.Collapse>
-      </Container>
-    </BootstrapNavbar>
+                Blog
+                <span className="site-navbar-external" aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          className="site-navbar-toggle"
+          aria-controls="site-navigation"
+          aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((current) => !current)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
+      </div>
+    </header>
   );
 }
 
