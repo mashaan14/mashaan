@@ -19,6 +19,7 @@
   --spine: calc(var(--date-col) + var(--gap) + var(--node) / 2);
   --branch-node: 9px;
   --branch-indent: 24px;
+  --branch-tail: 20px;
 
   position: relative;
   display: grid;
@@ -160,6 +161,22 @@
   overflow-wrap: anywhere;
 }
 
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  color: var(--highlight-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.experience-link:hover {
+  color: var(--highlight-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /*
  * Concurrent roles: a branch forks off the main dot, runs beside the
  * spine with one dot per role, and ends in its own end cap.
@@ -193,7 +210,7 @@
   display: grid;
   gap: 32px;
   margin: 12px 0 0;
-  padding: 0 0 calc(var(--branch-node) + 20px) var(--branch-indent);
+  padding: 0 0 calc(var(--branch-node) + var(--branch-tail)) var(--branch-indent);
   list-style: none;
 }
 
@@ -253,6 +270,29 @@
 
 .experience-concurrent .experience-title {
   font-size: 1.3rem;
+}
+
+/*
+ * Span bar: the track is the whole concurrent period, the fill is this
+ * role's share of it, so different lengths read at a glance.
+ */
+.experience-role-span {
+  position: relative;
+  display: block;
+  max-width: 320px;
+  height: 4px;
+  margin: 2px 0 12px;
+  border-radius: 2px;
+  background: rgba(206, 184, 136, 0.35);
+  overflow: hidden;
+}
+
+.experience-role-span-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--highlight-color);
 }
 
 /* Motion */
@@ -357,7 +397,10 @@
 
   .experience-concurrent-list {
     gap: 28px;
-    padding-bottom: calc(var(--branch-node) + 16px);
+  }
+
+  .experience-timeline .experience-concurrent {
+    --branch-tail: 16px;
   }
 }
 

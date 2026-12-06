@@ -1,38 +1,38 @@
 import React from "react";
-import EducationCard from "./EducationCard";
-import "./Education.css"; 
+import ExperienceCard from "../Experience/ExperienceCard";
+import useTimelineReveal from "../Experience/useTimelineReveal";
+import "../Experience/Experience.css";
 
 const Education = () => {
+  const timelineRef = useTimelineReveal();
+
   return (
-    <div className="education-section">
+    <div className="experience-section">
       <h1 className="page-title">Education</h1>
-      <div className="education-grid">
-        <EducationCard
-          degree="PhD in Computer Science"
-          institution="The University of Sydney"
-          location="Sydney, Australia"
+      <ol className="experience-timeline" aria-label="Education history" ref={timelineRef}>
+        <ExperienceCard
+          title="PhD in Computer Science"
+          location="The University of Sydney, Sydney, Australia"
           time="2017 - 2021"
           description="Focused on Artificial Intelligence, Machine Learning, and Human-Computer Interaction. Graduated with distinction."
           link="https://ses.library.usyd.edu.au/handle/2123/24091"
+          linkLabel="Thesis"
         />
-
-        <EducationCard
-          degree="Master of Science in Computer Science"
-          institution="King Fahd University of Petroleum and Minerals (KFUPM)"
-          location="Dhahran, Saudi Arabia"
-          time="2013 – 2016"
+        <ExperienceCard
+          title="Master of Science in Computer Science"
+          location="King Fahd University of Petroleum and Minerals (KFUPM), Dhahran, Saudi Arabia"
+          time="2013 - 2016"
           description="Focused on Artificial Intelligence, Machine Learning, and Human-Computer Interaction. Graduated with distinction."
           link="http://eprints.kfupm.edu.sa/139756/"
+          linkLabel="Thesis"
         />
-
-        <EducationCard
-          degree="Bachelor of Science in Computer Science"
-          institution="University of Hail"
-          location="Hail, Saudi Arabia"
-          time="2005 – 2010"
+        <ExperienceCard
+          title="Bachelor of Science in Computer Science"
+          location="University of Hail, Hail, Saudi Arabia"
+          time="2005 - 2010"
           description="Completed with Honors. Projects included a collaborative health tracker app and a full-stack news aggregation platform."
         />
-      </div>
+      </ol>
     </div>
   );
 };

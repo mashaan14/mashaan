@@ -35,6 +35,23 @@ const parseRange = (time = '') => {
   };
 };
 
+// Finite month index for drawing; "Present" becomes the current month.
+const NOW_INDEX = new Date().getFullYear() * 12 + new Date().getMonth();
+const drawIndex = (index) => (index === Infinity ? NOW_INDEX : index);
+
+// Where a role sits inside the group's period, as CSS percentages.
+const spanStyle = (roleRange, groupRange) => {
+  const groupStart = drawIndex(groupRange.startIndex);
+  const total = drawIndex(groupRange.endIndex) - groupStart + 1;
+  const start = drawIndex(roleRange.startIndex) - groupStart;
+  const length = drawIndex(roleRange.endIndex) - drawIndex(roleRange.startIndex) + 1;
+  if (!(total > 0) || !(length > 0)) return null;
+  return {
+    left: `${(Math.max(start, 0) / total) * 100}%`,
+    width: `${(Math.min(length, total) / total) * 100}%`,
+  };
+};
+
 const machineDate = (date) => (
   date && !date.present
     ? `${date.year}${date.month != null ? `-${String(date.month + 1).padStart(2, '0')}` : ''}`
@@ -56,9 +73,11 @@ const DateRange = ({ range }) => (
 /**
  * A timeline entry. Pass a single role (title, location, time, description)
  * or `roles` — overlapping roles held at the same time. Concurrent roles
- * branch off the main line and merge back into it.
+ * branch off the main line; a bar under each shows when it ran.
+ * Optional `link` / `linkLabel` add an external link under a single entry
+ * (used for thesis links on the Education page).
  */
-const ExperienceCard = ({ title, location, time, description, roles }) => {
+const ExperienceCard = ({ title, location, time, description, roles, link, linkLabel = "Link" }) => {
   const isConcurrent = Array.isArray(roles) && roles.length > 1;
   let range = parseRange(time);
 
@@ -86,6 +105,7 @@ const ExperienceCard = ({ title, location, time, description, roles }) => {
           <ol className="experience-concurrent-list">
             {roles.map((role) => {
               const roleRange = parseRange(role.time);
+              const span = spanStyle(roleRange, range);
               return (
                 <li className="experience-role" key={`${role.title}-${role.time}`}>
                   <span className="experience-role-node" aria-hidden="true" />
@@ -93,6 +113,11 @@ const ExperienceCard = ({ title, location, time, description, roles }) => {
                     <p className="experience-role-time" aria-label={`${roleRange.startText} to ${roleRange.endText}`}>
                       <DateRange range={roleRange} />
                     </p>
+                    {span && (
+                      <span className="experience-role-span" aria-hidden="true">
+                        <span className="experience-role-span-fill" style={span} />
+                      </span>
+                    )}
                     <h2 className="experience-title">{role.title}</h2>
                     <p className="experience-location">{role.location}</p>
                     <p className="experience-description">{role.description}</p>
@@ -107,6 +132,13 @@ const ExperienceCard = ({ title, location, time, description, roles }) => {
           <h2 className="experience-title">{title}</h2>
           <p className="experience-location">{location}</p>
           <p className="experience-description">{description}</p>
+          {link && (
+            <a className="experience-link" href={link} target="_blank" rel="noopener noreferrer">
+              {linkLabel}
+              <span aria-hidden="true"> ↗</span>
+              <span className="visually-hidden"> for {title} (opens in a new tab)</span>
+            </a>
+          )}
         </article>
       )}
     </li>
