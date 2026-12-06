@@ -72,7 +72,7 @@ body {
 .site-navbar .navbar-nav .nav-link {
   padding: 0.65rem 0.75rem;
   border-bottom: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: 0;
   color: var(--accent-color);
   font-family: "Roboto Flex", sans-serif;
   font-size: 1.05rem;

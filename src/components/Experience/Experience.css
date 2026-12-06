@@ -1,12 +1,370 @@
 .experience-section {
-  padding: 100px 2rem;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 100px 2rem;
   color: var(--accent-color);
 }
 
-@media (max-width: 768px) {
+/*
+ * Layout
+ *   --date-col  width of the date column (fits "Sep 2025 – Mar 2026" on one line)
+ *   --gap       space between columns
+ *   --node      main timeline dot size
+ *   --spine     x position of the main line (centre of the dots)
+ */
+.experience-timeline {
+  --date-col: 150px;
+  --gap: 24px;
+  --node: 12px;
+  --spine: calc(var(--date-col) + var(--gap) + var(--node) / 2);
+  --branch-node: 9px;
+  --branch-indent: 24px;
+
+  position: relative;
+  display: grid;
+  max-width: 760px;
+  margin: 3rem auto 0;
+  padding: 0 0 calc(var(--node) + 24px);
+  list-style: none;
+}
+
+/* Main line, from the first dot down to the end cap */
+.experience-timeline::before {
+  position: absolute;
+  top: 13px;
+  bottom: calc(var(--node) / 2);
+  left: calc(var(--spine) - 0.5px);
+  width: 1px;
+  background: var(--champagne-color);
+  content: "";
+}
+
+/* End cap: same dot as the top of the line */
+.experience-timeline::after {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--spine) - var(--node) / 2);
+  box-sizing: border-box;
+  width: var(--node);
+  height: var(--node);
+  border: 2px solid var(--champagne-color);
+  border-radius: 50%;
+  background: #ffffff;
+  content: "";
+}
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: var(--date-col) var(--node) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding-bottom: 48px;
+}
+
+.experience-entry:last-child {
+  padding-bottom: 0;
+}
+
+.experience-time {
+  display: flex;
+  grid-column: 1;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+  padding-top: 4px;
+  color: var(--imp-text-color);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.experience-time time,
+.experience-role-time time {
+  color: inherit;
+}
+
+.experience-present {
+  color: var(--highlight-color);
+  font-weight: 700;
+}
+
+.experience-node {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  box-sizing: border-box;
+  width: var(--node);
+  height: var(--node);
+  margin-top: 7px;
+  border: 2px solid var(--champagne-color);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.experience-content {
+  position: relative;
+  grid-column: 3;
+  min-width: 0;
+  margin: -8px -16px 0;
+  padding: 8px 16px 16px;
+  border-radius: 4px;
+  transition: background-color 180ms ease;
+}
+
+.experience-content:hover {
+  background: var(--light-bg-color);
+}
+
+.experience-entry.is-current .experience-node {
+  border-color: var(--highlight-color);
+  background: var(--highlight-color);
+}
+
+.experience-entry.is-current .experience-content {
+  margin-top: -12px;
+  padding-top: 12px;
+}
+
+.experience-entry.is-current .experience-time {
+  color: var(--accent-color);
+}
+
+.experience-title {
+  margin: 0;
+  color: var(--accent-color);
+  font-family: "Roboto Flex", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.experience-entry.is-current .experience-title {
+  font-size: 1.6rem;
+}
+
+.experience-location {
+  margin: 0.5rem 0 0;
+  color: var(--highlight-color);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.experience-description {
+  margin: 1rem 0 0;
+  color: var(--imp-text-color);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Concurrent roles: a branch forks off the main dot, runs beside the
+ * spine with one dot per role, and ends in its own end cap.
+ */
+.experience-concurrent-label {
+  margin: 0;
+  padding-left: var(--branch-indent);
+  color: var(--highlight-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* Fork: from the main dot, right, then down into the branch line */
+.experience-concurrent::before {
+  position: absolute;
+  top: 21px;
+  left: -14px;
+  width: calc(14px + 16px + var(--branch-node) / 2);
+  height: 20px;
+  border-top: 1px solid var(--champagne-color);
+  border-right: 1px solid var(--champagne-color);
+  border-top-right-radius: 10px;
+  content: "";
+}
+
+.experience-concurrent-list {
+  position: relative;
+  display: grid;
+  gap: 32px;
+  margin: 12px 0 0;
+  padding: 0 0 calc(var(--branch-node) + 20px) var(--branch-indent);
+  list-style: none;
+}
+
+/* Branch line */
+.experience-concurrent-list::before {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--branch-node) / 2);
+  left: calc(var(--branch-node) / 2 - 0.5px);
+  width: 1px;
+  background: var(--champagne-color);
+  content: "";
+}
+
+/* Branch end cap */
+.experience-concurrent-list::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--branch-node);
+  height: var(--branch-node);
+  border: 2px solid var(--champagne-color);
+  border-radius: 50%;
+  background: #ffffff;
+  content: "";
+}
+
+.experience-role {
+  position: relative;
+}
+
+.experience-role-node {
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  left: calc(var(--branch-indent) * -1);
+  box-sizing: border-box;
+  width: var(--branch-node);
+  height: var(--branch-node);
+  border: 2px solid var(--champagne-color);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.experience-role-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 0.25rem;
+  color: var(--imp-text-color);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.experience-concurrent .experience-title {
+  font-size: 1.3rem;
+}
+
+/* Motion */
+.experience-motion-ready .experience-entry {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.experience-motion-ready .experience-entry.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*
+ * Mobile: single column. The spine moves to the left edge, the date sits
+ * on one line above each entry, and the branch is indented less.
+ */
+@media (max-width: 640px) {
   .experience-section {
     padding: 60px 1rem;
+  }
+
+  .experience-timeline {
+    --gap: 16px;
+    --spine: calc(var(--node) / 2);
+    --branch-indent: 20px;
+
+    margin-top: 2.5rem;
+    padding-bottom: calc(var(--node) + 20px);
+  }
+
+  .experience-timeline::before {
+    top: 11px;
+  }
+
+  .experience-entry {
+    grid-template-columns: var(--node) minmax(0, 1fr);
+    row-gap: 6px;
+    padding-bottom: 40px;
+  }
+
+  .experience-time {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .experience-node {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 5px;
+  }
+
+  .experience-content,
+  .experience-entry.is-current .experience-content {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 -8px;
+    padding: 0 8px 8px;
+  }
+
+  /* No hover tint on touch screens */
+  .experience-content:hover {
+    background: none;
+  }
+
+  .experience-title {
+    font-size: 1.25rem;
+  }
+
+  .experience-entry.is-current .experience-title {
+    font-size: 1.4rem;
+  }
+
+  .experience-location {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .experience-description {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .experience-concurrent .experience-title {
+    font-size: 1.15rem;
+  }
+
+  /*
+   * Fork on mobile: leaves the spine at the top of the content and drops
+   * into the branch line beside the "Concurrent roles" label.
+   */
+  .experience-concurrent::before {
+    top: 2px;
+    left: -14px;
+    width: calc(14px + 8px + var(--branch-node) / 2);
+    height: 30px;
+  }
+
+  .experience-concurrent-list {
+    gap: 28px;
+    padding-bottom: calc(var(--branch-node) + 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-motion-ready .experience-entry {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.01ms;
   }
 }
