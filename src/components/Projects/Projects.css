@@ -19,23 +19,33 @@
   margin: 0 auto 0.75rem;
 }
 
+/* Filters: outline pills, the active one solid navy */
 .project-filter {
-  min-height: 40px;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--accent-color);
-  border-radius: 20px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 999px;
   background: #ffffff;
   color: var(--accent-color);
   font-family: "Roboto Flex", sans-serif;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.project-filter:hover,
-.project-filter.is-active {
-  background: var(--champagne-color);
-  border-color: var(--highlight-color);
-  color: var(--accent-color);
+.project-filter:hover {
+  background: var(--light-bg-color);
+}
+
+.project-filter.is-active,
+.project-filter.is-active:hover {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+.project-filter:focus-visible {
+  outline: 3px solid var(--highlight-color);
+  outline-offset: 2px;
 }
 
 .project-count {

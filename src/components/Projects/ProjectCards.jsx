@@ -1,4 +1,5 @@
 import React from "react";
+import { FaPlay } from "react-icons/fa6";
 import "./ProjectCards.css";
 
 const ProjectCard = ({ category, image, title, description, links }) => {
@@ -19,7 +20,8 @@ const ProjectCard = ({ category, image, title, description, links }) => {
             rel="noopener noreferrer"
             aria-label={`${link.label}: ${title}`}
           >
-            {link.label}
+            <span>{link.label}</span>
+            {/youtu\.?be/.test(link.href) && <FaPlay className="project-link-icon" aria-hidden="true" />}
           </a>
         ))}
       </div>
