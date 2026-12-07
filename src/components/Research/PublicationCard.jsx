@@ -42,16 +42,14 @@ const PublicationCard = ({ date, online, authors, title, venue, details, links =
       {links.length > 0 && (
         <div className="research-links">
           {links.map((link, index) => (
-            <a
-              key={link.label}
-              className={`research-button${index === 0 ? " research-button--primary" : ""}`}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {link.label}
-              <span className="visually-hidden"> for {title} (opens in a new tab)</span>
-            </a>
+            <React.Fragment key={link.label}>
+              {index > 0 && <span className="research-link-sep" aria-hidden="true">·</span>}
+              <a className="research-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+                <span aria-hidden="true"> ↗</span>
+                <span className="visually-hidden"> for {title} (opens in a new tab)</span>
+              </a>
+            </React.Fragment>
           ))}
         </div>
       )}

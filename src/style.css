@@ -240,7 +240,7 @@ body {
 
 .footer {
   width: 100%;
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   border-top: 1px solid var(--champagne-color);
   background: var(--light-bg-color);
   color: var(--accent-color);
@@ -258,26 +258,29 @@ body {
 .footer-icons {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Gold logos, smaller than Home's: 18px, in a 44px round tap area */
 .footer-icons a {
   display: inline-flex;
-  min-width: 32px;
-  min-height: 32px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  color: var(--accent-color);
-  font-size: 1.1rem;
+  border-radius: 50%;
+  color: var(--highlight-color);
+  font-size: 18px;
   text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .footer-icons a:hover {
-  color: var(--highlight-color);
+  background: rgba(206, 184, 136, 0.35);
+  color: var(--accent-color);
 }
 
 .footer-copywright {

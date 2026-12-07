@@ -6,49 +6,41 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 0 1.75rem;
+  margin-top: 1rem;
 }
 
 /*
- * Buttons: navy primary, outline secondary. White pills with a navy
- * outline, stone on hover; the main action is solid navy.
+ * Links: quiet gold text links with an arrow, the same as the Thesis
+ * link on the Education page (.experience-link).
  */
 .research-links-top a,
-.research-button {
+.research-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 1.3rem;
-  border: 1.5px solid var(--accent-color);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--accent-color);
-  font-weight: 600;
+  color: var(--highlight-color);
+  font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .research-links-top a:hover,
-.research-button:hover {
-  background: var(--light-bg-color);
-  color: var(--accent-color);
-}
-
-.research-button--primary,
-.research-button--primary:hover {
-  background: var(--accent-color);
-  color: #ffffff;
-}
-
-.research-button--primary:hover {
-  background: #1a2566;
+.research-link:hover {
+  color: var(--highlight-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .research-links-top a:focus-visible,
-.research-button:focus-visible {
+.research-link:focus-visible {
   outline: 3px solid var(--highlight-color);
   outline-offset: 2px;
+}
+
+.research-link-sep {
+  color: var(--champagne-color);
+  font-weight: 700;
 }
 
 /* Date column: issue date, with the online-first date under it */
@@ -94,14 +86,9 @@
 .research-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
-}
-
-.research-button {
-  min-height: 40px;
-  padding: 0 1rem;
-  font-size: 0.9rem;
+  align-items: center;
+  gap: 0 0.75rem;
+  margin-top: 0.25rem;
 }
 
 @media (max-width: 640px) {
