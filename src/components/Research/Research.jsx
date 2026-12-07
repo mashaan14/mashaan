@@ -149,8 +149,8 @@ export default function Research() {
     <div className="experience-section">
       <h1 className="page-title">Research and Publications</h1>
       <div className="research-links-top">
-        <a href="https://orcid.org/0000-0002-7864-0011" target="_blank" rel="noopener noreferrer">ORCID</a>
-        <a href="https://scholar.google.com/citations?user=V3YkUVgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="https://orcid.org/0000-0002-7864-0011" target="_blank" rel="noopener noreferrer">ORCID<span aria-hidden="true"> ↗</span></a>
+        <a href="https://scholar.google.com/citations?user=V3YkUVgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar<span aria-hidden="true"> ↗</span></a>
       </div>
       <ol className="experience-timeline research-timeline" aria-label="Publications, newest first" ref={timelineRef}>
         {publications.map((publication) => (
