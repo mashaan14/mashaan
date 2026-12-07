@@ -10,51 +10,46 @@
  *   --date-col  width of the date column (fits "Sep 2025 – Mar 2026" on one line)
  *   --gap       space between columns
  *   --node      main timeline dot size
+ *   --node-top  distance from the top of an entry to its dot
  *   --spine     x position of the main line (centre of the dots)
+ *
+ * The line runs from the first entry's dot to the last entry's dot: each
+ * entry except the last draws the piece from its own dot down to the next
+ * entry's dot. No extra end dots.
+ *
+ * Dot sizes are odd on purpose: a 1px line drawn at (spine - 0.5px) then
+ * lands on whole pixels exactly through the dots' centres.
  */
 .experience-timeline {
   --date-col: 150px;
   --gap: 24px;
-  --node: 12px;
+  --node: 13px;
+  --node-top: 7px;
   --spine: calc(var(--date-col) + var(--gap) + var(--node) / 2);
   --branch-node: 9px;
   --branch-indent: 24px;
   --branch-tail: 20px;
 
-  position: relative;
   display: grid;
   max-width: 760px;
   margin: 3rem auto 0;
-  padding: 0 0 calc(var(--node) + 24px);
+  padding: 0;
   list-style: none;
 }
 
-/* Main line, from the first dot down to the end cap */
-.experience-timeline::before {
+/* Line piece: this entry's dot centre down to the next entry's dot centre */
+.experience-entry:not(:last-child)::before {
   position: absolute;
-  top: 13px;
-  bottom: calc(var(--node) / 2);
+  top: calc(var(--node-top) + var(--node) / 2);
+  bottom: calc(-1 * (var(--node-top) + var(--node) / 2));
   left: calc(var(--spine) - 0.5px);
   width: 1px;
   background: var(--champagne-color);
   content: "";
 }
 
-/* End cap: same dot as the top of the line */
-.experience-timeline::after {
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--spine) - var(--node) / 2);
-  box-sizing: border-box;
-  width: var(--node);
-  height: var(--node);
-  border: 2px solid var(--champagne-color);
-  border-radius: 50%;
-  background: #ffffff;
-  content: "";
-}
-
 .experience-entry {
+  position: relative;
   display: grid;
   grid-template-columns: var(--date-col) var(--node) minmax(0, 1fr);
   column-gap: var(--gap);
@@ -72,11 +67,12 @@
   justify-content: flex-end;
   gap: 6px;
   margin: 0;
-  padding-top: 4px;
+  /* 23px line, 2px down: the text centre sits on the dot centre (13.5px) */
+  padding-top: 2px;
   color: var(--imp-text-color);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
-  line-height: 1.6;
+  line-height: 23px;
   white-space: nowrap;
 }
 
@@ -97,7 +93,7 @@
   box-sizing: border-box;
   width: var(--node);
   height: var(--node);
-  margin-top: 7px;
+  margin-top: var(--node-top);
   border: 2px solid var(--champagne-color);
   border-radius: 50%;
   background: #ffffff;
@@ -197,7 +193,8 @@
   position: absolute;
   top: 21px;
   left: -14px;
-  width: calc(14px + 16px + var(--branch-node) / 2);
+  /* border-box: +0.5px puts the 1px border's centre on the branch line */
+  width: calc(14px + 16px + var(--branch-node) / 2 + 0.5px);
   height: 20px;
   border-top: 1px solid var(--champagne-color);
   border-right: 1px solid var(--champagne-color);
@@ -321,12 +318,9 @@
     --spine: calc(var(--node) / 2);
     --branch-indent: 20px;
 
-    margin-top: 2.5rem;
-    padding-bottom: calc(var(--node) + 20px);
-  }
+    --node-top: 5px;
 
-  .experience-timeline::before {
-    top: 11px;
+    margin-top: 2.5rem;
   }
 
   .experience-entry {
@@ -342,10 +336,10 @@
     padding: 0;
   }
 
+  /* Date and dot share row 1: the 23px line centre meets the dot centre (11.5px) */
   .experience-node {
     grid-column: 1;
     grid-row: 1;
-    margin-top: 5px;
   }
 
   .experience-content,
@@ -385,22 +379,47 @@
   }
 
   /*
-   * Fork on mobile: leaves the spine at the top of the content and drops
-   * into the branch line beside the "Concurrent roles" label.
+   * Fork on mobile: the dot sits in the date row, above the content, so
+   * the fork hangs off the dot itself. It leaves the dot's right edge,
+   * turns down in the gap before the date text (x = 20px from the entry's
+   * left edge) and runs into the branch line, which sits on that same x.
+   * The content's padding box starts at 20px, its content box at 28px.
    */
   .experience-concurrent::before {
-    top: 2px;
-    left: -14px;
-    width: calc(14px + 8px + var(--branch-node) / 2);
-    height: 30px;
+    display: none;
+  }
+
+  .experience-entry.is-concurrent .experience-node::after {
+    position: absolute;
+    top: calc(50% - 0.5px);
+    left: calc(100% + 2px);
+    width: 8.5px; /* border-box: the 1px border is centred on x = 21px */
+    height: 64px;
+    border-top: 1px solid var(--champagne-color);
+    border-right: 1px solid var(--champagne-color);
+    border-top-right-radius: 8px;
+    content: "";
+  }
+
+  .experience-timeline .experience-concurrent {
+    --branch-indent: 10px;
+    --branch-tail: 16px;
   }
 
   .experience-concurrent-list {
     gap: 28px;
   }
 
-  .experience-timeline .experience-concurrent {
-    --branch-tail: 16px;
+  .experience-concurrent-list::before {
+    left: -8.5px;
+  }
+
+  .experience-concurrent-list::after {
+    left: calc(-8px - var(--branch-node) / 2);
+  }
+
+  .experience-role-node {
+    left: calc(-8px - var(--branch-indent) - var(--branch-node) / 2);
   }
 }
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaRegEnvelope, FaYoutube, FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { FaRegEnvelope, FaRegFileLines, FaYoutube, FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { ReactComponent as SaudiFlag } from "../../Assets/Flag_of_Saudi_Arabia.svg";
 import { ReactComponent as KfupmIcon } from "../../Assets/Icon_KFUPM.svg";
 import { ReactComponent as AustralianFlag } from "../../Assets/Flag_of_Australia.svg";
@@ -35,8 +35,12 @@ function Home() {
             >
               <FaYoutube aria-hidden="true" /> YouTube channel
             </a>
-            <Link className="home-action" to="/Research">View research</Link>
-            <a className="home-action" href="mailto:mashaan.awad@outlook.com">Contact</a>
+            <Link className="home-action" to="/Research">
+              <FaRegFileLines aria-hidden="true" /> View research
+            </Link>
+            <a className="home-action" href="mailto:mashaan.awad@outlook.com">
+              <FaRegEnvelope aria-hidden="true" /> Contact
+            </a>
           </nav>
         </header>
 
