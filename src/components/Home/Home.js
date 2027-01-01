@@ -5,6 +5,7 @@ import { ReactComponent as SaudiFlag } from "../../Assets/Flag_of_Saudi_Arabia.s
 import { ReactComponent as KfupmIcon } from "../../Assets/Icon_KFUPM.svg";
 import { ReactComponent as AustralianFlag } from "../../Assets/Flag_of_Australia.svg";
 import { ReactComponent as SydneyIcon } from "../../Assets/Icon_sydney_uni.svg";
+import { ReactComponent as ArabicName } from "../../Assets/name-arabic.svg";
 import Type from "./Type";
 import "./Home.css";
 
@@ -18,7 +19,9 @@ function Home() {
               <span>Mashaan</span>
               <span>Alshammari</span>
             </span>
-            <strong className="main-name-Arabic" lang="ar" dir="rtl">مشعان عواد الشمري</strong>
+            <span className="main-name-Arabic" lang="ar">
+              <ArabicName />
+            </span>
           </h1>
           <p className="home-position">
             <span>Senior Engineer, AI Solutions</span>

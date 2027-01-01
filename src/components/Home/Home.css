@@ -44,21 +44,32 @@
   overflow-wrap: anywhere;
 }
 
+/* The heading's font-size sets the Arabic name's size (SVG, 0.94em);
+   the English name is scaled relative to it. */
 .home-name-latin {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 0 0.28em;
+  font-size: 0.8em;
 }
 
 .main-name-Arabic {
   display: block;
   margin-top: 0.35rem;
   color: var(--imp-text-color);
-  font-family: "Markazi Text", serif;
-  font-size: 0.8em;
-  font-weight: 500;
-  letter-spacing: normal;
+}
+
+/* Arabic name in Thmanyah Serif Display Medium, outlined to SVG.
+   Sized in em so it follows the heading on desktop and mobile
+   (0.94em ≈ the old 0.8em text, since the viewBox is 1.17 em tall). */
+.main-name-Arabic svg {
+  display: block;
+  height: 0.94em;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  fill: currentColor;
 }
 
 .home-role {
@@ -237,8 +248,10 @@
     letter-spacing: 0.04em;
   }
 
+  /* "Mashaan Alshammari" is ~9.2em wide; 9.5vw keeps it on one line
+     inside the 1rem side padding down to ~260px-wide screens. */
   .heading-name {
-    font-size: clamp(2rem, 8vw, 2.7rem);
+    font-size: clamp(1.6rem, 9.5vw, 2.7rem);
   }
 
   .heading-name > span {
@@ -247,9 +260,8 @@
   }
 
   .home-name-latin {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 
   .home-role {
